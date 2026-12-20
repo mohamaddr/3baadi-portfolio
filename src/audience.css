@@ -1,0 +1,49 @@
+.rr-audience { position: relative; overflow: hidden; background: #08152b; color: var(--rr-ice); padding-top: 88px; padding-bottom: 93px; }
+.rr-audience::before { content: ''; position: absolute; top: 0; right: -8%; width: 55%; height: 100%; pointer-events: none; background: radial-gradient(ellipse at 70% 20%,#173f6d42,transparent 58%); }
+.rr-audience > * { position: relative; }
+.rr-audience-heading { display: flex; align-items: end; justify-content: space-between; gap: 32px; padding: 44px 0 34px; }
+.rr-audience-heading h2 { margin: 0; color: #eaf5ff; font: 600 clamp(46px, 5.3vw, 72px)/.98 var(--rr-display); letter-spacing: -.08em; }
+.rr-audience-heading h2 em { color: var(--rr-cyan); font-style: normal; }
+.rr-audience-heading > p { max-width: 360px; margin: 0 0 4px; color: #a0b1cd; font-size: 11px; line-height: 1.85; }
+.rr-audience-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.rr-audience-stat { min-height: 128px; display: flex; flex-direction: column; justify-content: space-between; padding: 18px 20px; border: 1px solid #263b5d; background: linear-gradient(145deg,#0d1e38,#09152a); }
+.rr-audience-stat > small { color: #8ea4c5; font: 8px var(--rr-mono); letter-spacing: .12em; }
+.rr-audience-stat > strong { margin-top: 12px; color: #eaf5ff; font: 600 clamp(29px, 3.3vw, 42px)/1 var(--rr-display); letter-spacing: -.06em; }
+.rr-audience-stat > span { margin-top: 7px; color: #8fa4c2; font-size: 9px; }
+.rr-instagram-stat { text-decoration: none; border-color: #395075; transition: border-color .2s ease, background .2s ease; }
+.rr-instagram-stat > small { display: flex; align-items: center; gap: 8px; color: #b9c9e2; }
+.rr-instagram-stat > small svg:first-child { color: #e5a7d4; }
+.rr-instagram-stat > small svg:last-child { margin-left: auto; }
+.rr-instagram-stat:hover { border-color: var(--rr-cyan); background: linear-gradient(145deg,#16304a,#11192f); }
+.rr-instagram-stat:hover > span { color: var(--rr-cyan); }
+.rr-instagram-stat:focus-visible { outline: 2px solid var(--rr-cyan); outline-offset: 4px; }
+.rr-audience-chart { display: grid; grid-template-columns: .82fr 1.18fr; gap: 44px; align-items: start; margin-top: 22px; padding: 25px 23px; border: 1px solid #263b5d; background: #09172e; }
+.rr-audience-chart-head { display: flex; align-items: flex-start; gap: 13px; }
+.rr-audience-globe { width: 31px; height: 31px; display: grid; place-items: center; flex: 0 0 auto; color: var(--rr-cyan); border: 1px solid #31537a; border-radius: 50%; }
+.rr-audience-chart-head small { color: #4cd5e8; font: 8px var(--rr-mono); letter-spacing: .12em; }
+.rr-audience-chart-head h3 { margin: 7px 0 4px; color: #eaf5ff; font: 600 22px var(--rr-display); letter-spacing: -.04em; }
+.rr-audience-chart-head p { margin: 0; color: #8fa4c2; font-size: 9px; }
+.rr-market-list { display: grid; gap: 13px; }
+.rr-market-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; color: #dce9fa; font-size: 10px; }
+.rr-market-label strong { color: #eaf5ff; font: 10px var(--rr-mono); }
+.rr-market-track { height: 6px; overflow: hidden; margin-top: 7px; border-radius: 99px; background: #1e3454; }
+.rr-market-track > span { display: block; height: 100%; border-radius: inherit; background: var(--rr-cyan); box-shadow: 0 0 14px #25d7ef40; }
+.rr-audience-source { margin: 14px 0 0; color: #7388aa; text-align: right; font: 7px/1.9 var(--rr-mono); letter-spacing: .1em; }
+
+@media (max-width: 900px) {
+  .rr-audience-chart { gap: 25px; }
+}
+@media (max-width: 640px) {
+  .rr-audience { padding-top: 68px; padding-bottom: 72px; }
+  .rr-audience-heading { display: block; padding: 34px 0 24px; }
+  .rr-audience-heading h2 { font-size: 46px; }
+  .rr-audience-heading > p { margin-top: 14px; font-size: 10px; }
+  .rr-audience-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .rr-instagram-stat { grid-column: 1 / -1; }
+  .rr-audience-stat { min-height: 112px; padding: 15px; }
+  .rr-audience-stat > small { font-size: 7px; }
+  .rr-audience-stat > strong { font-size: 32px; }
+  .rr-audience-chart { display: block; margin-top: 14px; padding: 18px 16px; }
+  .rr-market-list { margin-top: 23px; gap: 15px; }
+  .rr-audience-source { text-align: left; font-size: 6px; line-height: 1.7; }
+}
