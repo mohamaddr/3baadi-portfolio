@@ -1,32 +1,63 @@
 # 3BaaDi Creator Portfolio
 
-Static single-page portfolio (React + Vite + Tailwind), pre-rendered to HTML at build time.
-No backend, database or API keys.
+Live at **https://3baadi.net**
 
-## Local development
+A static single-page portfolio (React + Vite + Tailwind) that is pre-rendered to HTML at build time.
+It has no backend, database or API keys. It is hosted free on GitHub Pages.
+
+## Edit and preview locally
+
+Requires Node.js 24.
 
 ```sh
-npm ci
-npm run dev        # http://localhost:5173/
-npm run build      # outputs dist/
-npm run preview    # serves dist/ at http://localhost:4173/
+npm ci             # install exact dependency versions
+npm run dev        # live-reloading preview at http://localhost:5173/
+npm run build      # production build into dist/
+npm run preview    # serve dist/ at http://localhost:4173/
+npm run typecheck  # TypeScript check
 ```
 
-## Build settings
+Most of the content (videos, partners, text, contact email) is in `src/Refresh.tsx`.
+Images are in `public/images/`.
 
-| Variable    | Default              | Purpose                                                              |
-| ----------- | -------------------- | -------------------------------------------------------------------- |
-| `BASE_PATH` | `/`                  | URL path the site lives under: `/` for a domain, `/<repo>/` for `username.github.io/<repo>/` |
-| `SITE_URL`  | `https://3baadi.com` | Public address used in canonical/social tags, `robots.txt`, `sitemap.xml` |
+## Publish a change
 
-Example: `BASE_PATH=/3baadi-portfolio/ SITE_URL=https://username.github.io/3baadi-portfolio npm run build`
+Commit and push to `main`. The GitHub Actions workflow (`.github/workflows/deploy.yml`) builds
+the site and deploys it to GitHub Pages in about a minute. Progress shows in the **Actions** tab.
+To redeploy without a code change, use **Actions → Deploy to GitHub Pages → Run workflow**.
 
-## Deployment
+## How the site address works
 
-`.github/workflows/deploy.yml` builds and deploys to GitHub Pages on every push to `main`.
-It reads the Pages address automatically, so adding a custom domain later in
-**Settings → Pages** switches the build to `BASE_PATH=/` and that domain with no code change.
+Nothing in the code is tied to the domain. On every deploy the workflow asks GitHub where the
+site is served (**Settings → Pages → Custom domain**) and passes the answer to the build:
 
-One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+| Variable    | Set by CI to          | Local default        | Used for                                         |
+| ----------- | --------------------- | -------------------- | ------------------------------------------------ |
+| `BASE_PATH` | `/`                   | `/`                  | Path prefix for scripts, styles and images       |
+| `SITE_URL`  | `https://3baadi.net`  | `https://3baadi.net` | Canonical/social links, `robots.txt`, `sitemap.xml` |
 
-`public/googlef310e4cdbf27d1a2.html` is the Google Search Console verification file for 3baadi.com.
+To move to another domain, point its DNS at GitHub, change the custom domain in Settings → Pages,
+and redeploy. If the custom domain is removed, the next deploy builds for
+`https://mohamaddr.github.io/3baadi-portfolio/` automatically.
+
+## Domain and DNS (Cloudflare)
+
+`3baadi.net` is registered at Cloudflare Registrar (auto-renew on). DNS records:
+
+| Type  | Name                                | Value                                   | Proxy             |
+| ----- | ----------------------------------- | --------------------------------------- | ----------------- |
+| A     | `@`                                 | `185.199.108.153`                       | DNS only (grey)   |
+| A     | `@`                                 | `185.199.109.153`                       | DNS only (grey)   |
+| A     | `@`                                 | `185.199.110.153`                       | DNS only (grey)   |
+| A     | `@`                                 | `185.199.111.153`                       | DNS only (grey)   |
+| CNAME | `www`                               | `mohamaddr.github.io`                   | DNS only (grey)   |
+| TXT   | `_github-pages-challenge-mohamaddr` | GitHub domain-verification code         | —                 |
+
+- Keep the records **grey (DNS only)**. If they are orange (proxied), GitHub cannot issue or renew the HTTPS certificate.
+- Keep the TXT record. It proves to GitHub that the domain belongs to this account.
+- HTTPS is enforced in Settings → Pages. GitHub renews the certificate automatically.
+
+## Notes
+
+- `public/googlef310e4cdbf27d1a2.html` is the Google Search Console verification file for the old domain, 3baadi.com.
+- The old domain 3baadi.com was bought through Replit and is still locked there.

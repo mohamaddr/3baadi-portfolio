@@ -8,8 +8,9 @@ import { defineConfig, type Plugin } from 'vite';
 //   "/<repo>/" -> project page at https://<user>.github.io/<repo>/
 // SITE_URL: full public address of the site root, no trailing slash.
 //   Used for canonical/social links, robots.txt and sitemap.xml.
+// In CI both come from GitHub (Settings > Pages); these defaults are for local builds.
 const basePath = normalizeBase(process.env.BASE_PATH ?? '/');
-const siteUrl = (process.env.SITE_URL ?? 'https://3baadi.com').replace(/\/+$/, '');
+const siteUrl = (process.env.SITE_URL ?? 'https://3baadi.net').replace(/\/+$/, '');
 
 function normalizeBase(value: string): string {
   const trimmed = value.trim().replace(/^\/+|\/+$/g, '');
