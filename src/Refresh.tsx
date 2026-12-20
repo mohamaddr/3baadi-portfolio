@@ -182,7 +182,7 @@ function Header() {
 }
 
 // Editable hero metric: update this value to keep the headline and profile card in sync.
-const heroSubscribers = '1.7M+';
+const heroSubscribers = '1.9M+';
 
 function Hero() {
   return (
